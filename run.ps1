@@ -106,7 +106,7 @@ if (-not (Test-Path $CacheFile)) {
             $NeedsReconfigure = $true
         }
     } elseif (-not (Test-Path (Join-Path $BuildDir "$Target.vcxproj")) -and
-              -not (Test-Path (Join-Path $BuildDir "CMakeFiles\$Target.dir"))) {
+              -not (Test-Path (Join-Path (Join-Path $BuildDir "CMakeFiles") "$Target.dir"))) {
         $NeedsReconfigure = $true
     }
 
@@ -121,15 +121,18 @@ cmake --build $BuildDir --target $Target
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 # Find and run the executable from <year>/ so relative paths like "data/day1data.txt" work
+$YearBuildDir = Join-Path $BuildDir $Year
 $Exe = @(
-    (Join-Path $BuildDir "$Year\$DayName.exe"),
-    (Join-Path $BuildDir "$Year\Debug\$DayName.exe"),
-    (Join-Path $BuildDir "$Year\Release\$DayName.exe"),
-    (Join-Path $BuildDir "$Year\$DayName")
+    (Join-Path $YearBuildDir "$DayName.exe"),
+    (Join-Path (Join-Path $YearBuildDir "Debug") "$DayName.exe"),
+    (Join-Path (Join-Path $YearBuildDir "Release") "$DayName.exe"),
+    (Join-Path $YearBuildDir $DayName),
+    (Join-Path (Join-Path $YearBuildDir "Debug") $DayName),
+    (Join-Path (Join-Path $YearBuildDir "Release") $DayName)
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 if (-not $Exe) {
-    Write-Error "Built executable for '$Target' not found in $BuildDir\$Year"
+    Write-Error "Built executable for '$Target' not found in $YearBuildDir"
     exit 1
 }
 

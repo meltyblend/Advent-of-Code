@@ -5,6 +5,10 @@ build/
 *.o
 *.pdb
 *.ilk
+*.dSYM/
+
+# OS files
+.DS_Store
 
 # Editor / LSP caches
 .cache/
