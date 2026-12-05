@@ -9,6 +9,8 @@
 #include <vector>
 #include <unordered_map>
 
+int distanceCalc(const std::string& data, const std::unordered_map<char, int>& road);
+
 int main(){
     // reading the file in
     std::ifstream file("data/day2data.txt");
@@ -31,9 +33,7 @@ int main(){
 
         //------------solving part 1 begins here------------//
 
-    int position = 0;
-    int totalDis = 0;
-    int count = 0;
+
     std::unordered_map<char,int> road = {{'r', 0},
                                         {'o', 1},
                                         {'y', 2},
@@ -42,11 +42,30 @@ int main(){
                                         {'v', 5}};
 
 
+
+    distanceCalc(data, road);
+
+
+
+        //------------solving part 2 begins here------------//
+
+
+
+
+    return 0;
+
+}
+
+int distanceCalc(const std::string& data, const std::unordered_map<char, int>& road){
+    int position = 0;
+    int totalDis = 0;
+    int count = 0;
+
     for(auto i = 0; i < data.size(); i++){
         char c = data[i]; // saves the letter at postion i
         if(road.count(c) == 0) continue; // so we stop at '\n'
 
-        int target = road[c]; // outputs the number associated with the letter in the map
+        int target = road.at(c); // outputs the number associated with the letter in the map
                              // if c in data = r, target = 0 in unordered map basically translating char to int
 
         if( target > position){
@@ -62,8 +81,6 @@ int main(){
     }
 
     std::cout << "Total Distance Traveled: " << totalDis;
-
-
-    return 0;
+    return totalDis;
 
 }
